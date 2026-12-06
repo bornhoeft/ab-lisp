@@ -1,9 +1,13 @@
 ("workspace-view/layout-ratios"
- (1 (OM-CAPI::MAIN 249 NIL 1082) (OM-CAPI::EDITOR-AND-LISTENER-LAYOUT 1059 NIL 171))
+ (1 (OM-CAPI::MAIN 240 NIL 949) (OM-CAPI::EDITOR-AND-LISTENER-LAYOUT 1067 NIL 172))
 )
 
 ("workspace-view/history"
- (("lisp/lists.lisp" "lists.lisp") ("lisp/math.lisp" "math.lisp") ("lisp/utilities.lisp" "utilities.lisp") ("lisp/quantisation.lisp" "quantisation.lisp") ("lisp/random.lisp" "random.lisp") ("lisp/spectral.lisp" "spectral.lisp") ("/Users/bornhoeft/Documents/code/github/ab-opmo/frequency/tenney-crystal/crystal-growth.opmo" "crystal-growth.opmo") ("lisp/pitchclass.lisp" "pitchclass.lisp") ("/Users/bornhoeft/Documents/Opusmodus/User Source/Extensions/User Attributes-AB.lisp" "User Attributes-AB.lisp"))
+ (("lisp/lists.lisp" "lists.lisp") ("lisp/math.lisp" "math.lisp") ("lisp/utilities.lisp" "utilities.lisp") ("lisp/quantisation.lisp" "quantisation.lisp") ("lisp/random.lisp" "random.lisp") ("lisp/spectral.lisp" "spectral.lisp") ("/Users/bornhoeft/Documents/code/github/ab-opmo/frequency/tenney-crystal/crystal-growth.opmo" "crystal-growth.opmo") ("lisp/pitchclass.lisp" "pitchclass.lisp"))
+)
+
+("workspace-view/node-documents"
+ NIL
 )
 
 ("workspace-view/current"
