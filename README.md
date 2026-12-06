@@ -118,51 +118,19 @@ In Opusmodus you can save this code as a file in
 ## Usage
 
 The package `ab-lisp` exports no symbols. Either switch to the
-package or write the package prefix `ab-lisp::`:
+package or write the package prefix `ab-lisp::`, for example in an
+Opusmodus score:
 
 ```lisp
 (in-package :ab-lisp)
-
 (divide-range 48 72 5)
-;; => (48 54 60 66 72)
 
-;; from another package, e.g. in an Opusmodus score:
-(ab-lisp::shuffle '(c4 d4 e4 f4))
-;; => (C4 F4 D4 E4), for example
+;; or from another package:
+(ab-lisp::divide-range 48 72 5)
 ```
 
-More examples:
-
-```lisp
-;; quantise onsets to sixteenth notes
-(quant-list '(0.27 0.61 1.12 1.49) 0.25)
-;; => (0.25 0.5 1.0 1.5)
-
-;; durations to onsets and back
-(dx-x '(1/2 1/2 3/4 1/4))
-;; => (0 1/2 1 7/4 2)
-(x-dx '(0 1/2 1 7/4 2))
-;; => (1/2 1/2 3/4 1/4)
-
-;; read 5 points from a breakpoint envelope
-(sample-env '(0 0 0.5 1 1 0) 5)
-;; => (0.0 0.0 0.25 0.5 0.5 1.0 0.75 0.5 1.0 0.0)
-
-;; golden section of 120 (larger part)
-(gs 120 'major)
-;; => 74.16408
-
-;; frequency to MIDI, rounded to quarter tones
-(hertz-to-midi 450 0.5)
-;; => 69.5
-
-;; Brownian motion, reflected between 5 and 15
-(brownian-borders 12 '(1 40 -1 60 2 20) 10 5 15)
-;; => (10 12 11 10 11 13 12 14 14 15 14 13), e.g.
-```
-
-The source files contain many more examples as comments below each
-definition.
+The source files contain example calls with their results as
+comments below each definition.
 
 ## Repository structure
 
@@ -212,11 +180,6 @@ Arguments in *italics* below are optional or keyword arguments.
 | `map-range` | a1 a2 b1 b2 s | Maps `s` linearly from the range a1…a2 to b1…b2 |
 | `split-xy` | lst | Splits a flat x/y list into a list of x values and a list of y values |
 | `sample-env` | env samples *:type* | Reads `samples` equidistant points from a breakpoint envelope with linear interpolation. `env` is a flat x/y list or a list of x values and y values. `:type :xy` or `:x-y` sets the output format |
-
-```lisp
-(sample-env '(0 1 1 3 2 2 3 4) 5 :type :x-y)
-;; => ((0.0 0.75 1.5 2.25 3.0) (1.0 2.5 2.5 2.5 4.0))
-```
 
 ### Lists (`lists.lisp`)
 
@@ -313,14 +276,6 @@ Arguments in *italics* below are optional or keyword arguments.
 | `replace-in-list` | lis rep | `rep` successive versions of a list, each with one random position replaced by a random integer |
 | `list-transform` | rep lis count | `rep` successive versions, each with `count` random replacements. `count` can be a list to choose from |
 
-```lisp
-(group-list '(1 2 3 4 5 6 7 8 9) '(2 3 4))
-;; => ((1 2) (3 4 5) (6 7 8 9))
-
-(expand-from-index '(1 2 3 4 5))
-;; => ((3) (3 4) (2 3 4) (2 3 4 5) (1 2 3 4 5))
-```
-
 ### Math (`math.lisp`)
 
 **Means and deviation**
@@ -379,14 +334,6 @@ Arguments in *italics* below are optional or keyword arguments.
 | `pc-instances` | lis | All inversions of a chord, starting in the octave from middle C |
 | `pc-simple-mult` | lis1 lis2 | Chord multiplication: builds the interval structure of each chord on the notes of the other chord, in the octave from middle C |
 
-```lisp
-(same-pitchclass '(45 78 67 89 34 56 90 60 101) '(5 6))
-;; => ((89 101) (78 90))
-
-(pc-instances '(60 64 67))
-;; => ((60 64 67) (64 67 72) (67 72 76))
-```
-
 ### Quantisation and measures (`quantisation.lisp`)
 
 | Function | Arguments | Description |
@@ -404,14 +351,6 @@ Arguments in *italics* below are optional or keyword arguments.
 | `prev-measure` | time quarters | Start of the previous measure |
 | `closest-measure` | time quarters | Start of the closest measure |
 | `index-no` | val lis | Index of `val` in `lis` |
-
-```lisp
-(quant 5.231 '(0.5 0.2 0.25))
-;; => 5.25
-
-(next-measure 19.2 4)  ;; => 20
-(prev-measure 19.2 3)  ;; => 18
-```
 
 ### Random (`random.lisp`)
 
@@ -468,14 +407,6 @@ Arguments in *italics* below are optional or keyword arguments.
 | `brownian` | n weight-list start | Random walk with steps chosen from step/weight pairs |
 | `brownian-borders` | n weight-list start low high | The same, reflected at `low` and `high` |
 
-```lisp
-(weighted-random 10 '(1 10 2 20 3 70))
-;; => (3 3 3 2 3 2 3 3 3 3), for example
-
-(norep-random 10 0 3)
-;; => (2 1 2 3 1 3 2 3 2 0), for example
-```
-
 ### Spectral (`spectral.lisp`)
 
 | Function | Arguments | Description |
@@ -486,11 +417,6 @@ Arguments in *italics* below are optional or keyword arguments.
 | `harmonic-delay` | fundamental partials *scale* | Periods in ms of the first `partials` harmonics, times `scale` |
 | `subharmonic-delay` | fundamental partials *scale* | Multiples of `fundamental` / `scale` |
 | `spec-intrvl` | fund start-harm harms harm-intrvl *numb-harm?* | Selects harmonics of `fund` from `start-harm` on, stepping through a cycle of harmonic intervals (work in progress) |
-
-```lisp
-(spec-intrvl 10 3 10 '(1 1 9))
-;; => (30 40 50 140 150 160 250 260 270 360)
-```
 
 ### Utilities (`utilities.lisp`)
 
